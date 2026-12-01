@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "The Larkspur Steam Laundry",
+  "description": "Neighbourhood dry cleaning, laundered shirts and wash & fold with clear prices, same-day cutoffs and pickup and delivery by cargo trike.",
+  "domain": "next-laundry-vintage.jamstacks.net",
+  "timeZone": "America/Los_Angeles",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

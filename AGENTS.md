@@ -81,3 +81,24 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## File ownership (`next-laundry-vintage`)
+
+- `site.config.json`: single source for `name`, `description`, `domain`, `timeZone` and Jamstacks site/CDN config.
+- `content/business.ts`: setup literals (`headline`, `publicEmail`, `publicPhone`, `mapAddress`, `findUsNote`, `openingSchedule`), parsed `openingHours`, and Contact enquiry prompts.
+- `content/services.ts`: categories, prices, units, `sameDay`, `turnaround`, `available`, `featured` and `validateServices`.
+- `content/cutoffs.ts` & `lib/cutoffs.ts`: same-day drop-off/ready cutoffs, validation and time-zone-aware status calculation.
+- `content/delivery.ts`: zones, neighbourhoods, days, fees, free-over thresholds, pickup windows and `validateDelivery`.
+- `content/care.ts`: care-label symbols, fabric notebook entries and `validateCare`.
+- `app/page.tsx`, `app/prices/page.tsx`, `app/care/page.tsx`, `app/delivery/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx`: verbatim page copy and section composition.
+- `components/art/`: `hero-scene.tsx` (painted hero, `public/hero-light.webp` / `public/hero-dark.webp`) `page-head-scenes.tsx` (arched-window scenes in the Prices, Garment care, Pickup & delivery and Contact page heads) and inline SVG illustrations (`dividers.tsx`, `illustrations.tsx`, `care-symbols.tsx`, `icons.tsx`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

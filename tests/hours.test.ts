@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -28,4 +28,13 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   for (const opens of ['24:00', '9:00', '18:00']) assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, opens } : x)), /Tuesday/);
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
+});
+test('parseOpeningHours handles ranges, single days and blank schedules', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  const parsed = parseOpeningHours('Mo-Fr 07:00–19:00; Sa 08:00–16:00');
+  assert.equal(parsed.length, 7);
+  assert.deepEqual(parsed[0], { day: 'Monday', opens: '07:00', closes: '19:00' });
+  assert.deepEqual(parsed[5], { day: 'Saturday', opens: '08:00', closes: '16:00' });
+  assert.deepEqual(parsed[6], { day: 'Sunday' });
+  assert.equal(openingLabel([], 'America/Los_Angeles'), 'See opening hours');
 });

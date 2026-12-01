@@ -1,112 +1,677 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Vintage Steam Laundry — "Bluing, starch and claim tags"
+   Light: "starched morning" | Dark: "boiler room at night"
+   ========================================================================== */
+
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
+  --paper: #f5efe0;
+  --surface: #fffcf4;
+  --tile: #e4ebf0;
+  --tile-grout: #cbd6df;
+  --ink: #1b2236;
+  --muted: #59607a;
+  --primary: #2a4693;
+  --primary-deep: #1e3572;
+  --primary-ink: #2a4693;
+  --on-primary: #ffffff;
+  --copper: #a85a24;
+  --tag: #ead6a6;
+  --tag-edge: #c3ad79;
+  --stamp: #b0342b;
+  --line: #c9bfa8;
+  --bluing-band: #223b7f;
+  --bluing-grout: rgba(255, 252, 244, 0.08);
+  --on-bluing: #f5efe0;
+  --on-bluing-muted: #c8d6f0;
+  --focus: #a85a24;
+  --shadow-tag: 0 4px 12px rgba(27, 34, 54, 0.12);
+  --awning-a: #2a4693;
+  --bluing-well: rgba(12, 20, 48, 0.35);
+  --awning-b: #fffcf4;
+  --stripe: rgba(42, 70, 147, 0.075);
+  --ray: rgba(168, 90, 36, 0.085);
+  --frame-shadow: #2a4693;
   --map-filter: none;
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --paper: #121829;
+    --surface: #1b2338;
+    --tile: #1f2a42;
+    --tile-grout: #2b3957;
+    --ink: #eee6d2;
+    --muted: #a7aec4;
+    --primary: #3b5bc4;
+    --primary-deep: #2b459b;
+    --primary-ink: #9ab4ff;
+    --on-primary: #ffffff;
+    --copper: #d98a4e;
+    --tag: #3a3222;
+    --tag-edge: #66573b;
+    --stamp: #e0645a;
+    --line: #3b4560;
+    --bluing-band: #1a2c5c;
+    --bluing-grout: rgba(238, 230, 210, 0.06);
+    --on-bluing: #eee6d2;
+    --on-bluing-muted: #b6c5e8;
+    --focus: #d98a4e;
+    --shadow-tag: 0 6px 16px rgba(0, 0, 0, 0.36);
+    --awning-a: #3b5bc4;
+    --bluing-well: rgba(6, 10, 24, 0.5);
+    --awning-b: #2a3350;
+    --stripe: rgba(154, 180, 255, 0.06);
+    --ray: rgba(217, 138, 78, 0.07);
+    --frame-shadow: #0a0e1a;
+    --map-filter: grayscale(0.4) brightness(0.8);
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --paper: #121829;
+  --surface: #1b2338;
+  --tile: #1f2a42;
+  --tile-grout: #2b3957;
+  --ink: #eee6d2;
+  --muted: #a7aec4;
+  --primary: #3b5bc4;
+  --primary-deep: #2b459b;
+  --primary-ink: #9ab4ff;
+  --on-primary: #ffffff;
+  --copper: #d98a4e;
+  --tag: #3a3222;
+  --tag-edge: #66573b;
+  --stamp: #e0645a;
+  --line: #3b4560;
+  --bluing-band: #1a2c5c;
+  --bluing-grout: rgba(238, 230, 210, 0.06);
+  --on-bluing: #eee6d2;
+  --on-bluing-muted: #b6c5e8;
+  --focus: #d98a4e;
+  --shadow-tag: 0 6px 16px rgba(0, 0, 0, 0.36);
+  --awning-a: #3b5bc4;
+  --bluing-well: rgba(6, 10, 24, 0.5);
+  --awning-b: #2a3350;
+  --stripe: rgba(154, 180, 255, 0.06);
+  --ray: rgba(217, 138, 78, 0.07);
+  --frame-shadow: #0a0e1a;
+  --map-filter: grayscale(0.4) brightness(0.8);
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: 'Bevan', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Alegreya Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Alegreya Variable', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Xanh Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-ui: 0.25rem;
 }
+
 @theme inline {
-  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-bg: var(--paper);
   --color-surface: var(--surface);
-  --color-ink: var(--text);
+  --color-tile: var(--tile);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-ink: var(--primary-ink);
+  --color-on-primary: var(--on-primary);
+  --color-copper: var(--copper);
+  --color-tag: var(--tag);
+  --color-tag-edge: var(--tag-edge);
+  --color-stamp: var(--stamp);
   --color-line: var(--line);
+  --color-bluing: var(--bluing-band);
+  --color-bluing-well: var(--bluing-well);
+  --color-on-bluing: var(--on-bluing);
+  --color-on-bluing-muted: var(--on-bluing-muted);
 }
+
 :root {
   --measure: 42rem;
-  --jamstacks-font-family: var(--font-sans);
-  --jamstacks-color-text: var(--text);
+  --jamstacks-font-family: var(--font-serif);
+  --jamstacks-color-text: var(--ink);
   --jamstacks-color-background: var(--surface);
-  --jamstacks-color-primary: var(--accent);
+  --jamstacks-color-primary: var(--primary);
   --jamstacks-color-border: var(--line);
   --jamstacks-color-muted: var(--muted);
-  --jamstacks-color-link: var(--accent-ink);
+  --jamstacks-color-link: var(--primary-ink);
   --jamstacks-border-radius: var(--radius-ui);
   --jamstacks-control-height: 2.75rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
+  --jamstacks-toggle-color: var(--ink);
+  --jamstacks-toggle-dark-color: var(--ink);
   --jamstacks-toggle-border: var(--line);
   --jamstacks-toggle-background: var(--surface);
   --jamstacks-toggle-dark-background: var(--surface);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 106.25%;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    margin: 0;
+    line-height: 1.58;
+    background-color: var(--paper);
+    overflow-x: clip;
+  }
+  main {
+    min-height: 65vh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--copper);
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+@utility small-caps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   Surfaces & Textures
+   ========================================================================== */
+
+.bg-paper-grain {
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.bg-subway-tile {
+  background-color: var(--tile);
+  background-image:
+    linear-gradient(to bottom, var(--tile-grout) 1px, transparent 1px),
+    linear-gradient(to right, var(--tile-grout) 1px, transparent 1px),
+    linear-gradient(to right, var(--tile-grout) 1px, transparent 1px);
+  background-size: 64px 32px, 64px 64px, 64px 64px;
+  background-position: 0 0, 0 0, 32px 32px;
+}
+
+.bg-bluing-band {
+  background-color: var(--bluing-band);
+  color: var(--on-bluing);
+  background-image:
+    linear-gradient(to bottom, var(--bluing-grout) 1px, transparent 1px),
+    linear-gradient(to right, var(--bluing-grout) 1px, transparent 1px),
+    linear-gradient(to right, var(--bluing-grout) 1px, transparent 1px);
+  background-size: 64px 32px, 64px 64px, 64px 64px;
+  background-position: 0 0, 0 0, 32px 32px;
+}
+
+/* Pinstripe shirting cloth behind the price rail. */
+.bg-shirting {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(90deg, var(--stripe) 0 1.5px, transparent 1.5px 18px),
+    repeating-linear-gradient(90deg, transparent 0 8px, var(--stripe) 8px 9px, transparent 9px 18px);
+}
+
+/* Faint street grid for the cargo-trike round. */
+.bg-route-map {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--stripe) 2px, transparent 2px),
+    linear-gradient(90deg, var(--stripe) 2px, transparent 2px);
+  background-size: 140px 96px, 140px 96px;
+}
+
+/* Woven twill for the care-label ribbon. */
+.bg-twill {
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--stripe) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+/* Art-deco sunburst rays, faded out from a focal point (--sun-x / --sun-y). */
+.sunburst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at var(--sun-x, 70%) var(--sun-y, 50%),
+    var(--ray) 0deg 5deg,
+    transparent 5deg 12deg
+  );
+  mask-image: radial-gradient(
+    circle at var(--sun-x, 70%) var(--sun-y, 50%),
+    #000 0%,
+    #000 30%,
+    transparent 70%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Custom section edges: a striped shop awning, pinking-shear teeth,
+   scalloped hems and perforated ticket edges. `.edge-hang` drops a 14px
+   strip of --edge-fill (the section's own colour) below the section,
+   shaped by `.edge-pinked` or `.edge-scallop`.
+   -------------------------------------------------------------------------- */
+
+.awning {
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--awning-a) 0 28px,
+    var(--awning-b) 28px 56px
+  );
+  mask:
+    linear-gradient(#000 0 0) top / 100% 8px no-repeat,
+    radial-gradient(circle 14px at 50% 0, #000 97%, #0000 100%) 0 8px / 28px 14px repeat-x;
+}
+/* Outline the scallops (a filter on the masked element itself would be clipped away). */
+.awning-wrap {
+  filter: drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 3px 2px rgb(0 0 0 / 0.12));
+}
+
+.edge-hang {
+  position: relative;
+}
+.edge-hang::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 15px;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--edge-fill, var(--paper));
+}
+.edge-pinked::after {
+  mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 0 / 28px 100% repeat-x;
+}
+.edge-scallop::after {
+  mask: radial-gradient(circle 14px at 50% 0, #000 97%, #0000 100%) 0 0 / 28px 100% repeat-x;
+}
+
+/* Ticket perforations punched along the bottom of a band, with a tear line. */
+.edge-perforated {
+  mask: radial-gradient(circle 8px at 50% 100%, #0000 96%, #000 100%) 0 0 / 26px 100% repeat-x;
+}
+.edge-perforated::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  border-top: 2px dashed color-mix(in srgb, var(--on-bluing) 35%, transparent);
+  pointer-events: none;
+}
+
+/* Hand-stitched seam line, inset from a section edge. */
+.stitch-top::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  border-top: 2px dashed var(--line);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Hero — arched shop window holding the painted pressing room
+   ========================================================================== */
+
+.hero-art {
+  background: var(--hero-light) center 60% / cover no-repeat;
+}
+:root.dark .hero-art {
+  background-image: var(--hero-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hero-art {
+    background-image: var(--hero-dark);
+  }
+}
+
+.shop-window {
+  position: relative;
+  padding: 10px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 0.9rem 0.9rem / 24% 24% 0.9rem 0.9rem;
+  box-shadow: 10px 12px 0 var(--frame-shadow);
+}
+.shop-window > .hero-art {
+  border: 2px solid var(--copper);
+  border-radius: 50% 50% 0.5rem 0.5rem / 23% 23% 0.5rem 0.5rem;
+}
+
+/* ==========================================================================
+   Components — Buttons, Claim Tags, Stamps, Stubs, Ribbons, Enamel Plates
+   ========================================================================== */
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1.35rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-ui);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .button:hover {
+    background: var(--primary-deep);
+    border-color: var(--primary-deep);
+    text-decoration: none;
+  }
+  .button-quiet {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .button-quiet:hover {
+    background: var(--tag);
+    border-color: var(--ink);
+  }
+  .button-on-bluing {
+    background: var(--surface);
+    color: #1b2236;
+    border-color: var(--surface);
+  }
+  .button-on-bluing:hover {
+    background: var(--tag);
+    border-color: var(--tag);
+  }
+  .text-link {
+    color: var(--primary-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: 0.75rem 1rem;
+    z-index: 200;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Signature Claim Tag: square-cornered manila card with an inner keyline,
+     a reinforced punched hole and faint card-stock fibres. */
+  .claim-tag {
+    position: relative;
+    background-color: var(--tag);
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0 3px,
+      color-mix(in srgb, var(--tag-edge) 13%, transparent) 3px 4px
+    );
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 4px var(--tag),
+      inset 0 0 0 5px color-mix(in srgb, var(--tag-edge) 80%, transparent),
+      var(--shadow-tag);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: top center;
+  }
+  .claim-tag-sway:hover {
+    transform: rotate(1.6deg) translateY(2px);
+  }
+  /* Punched hole with a reinforcing washer ring around it. */
+  .claim-tag-grommet {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    box-shadow:
+      0 0 0 4px var(--tag-edge),
+      0 0 0 5.5px color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  /* Rubber Stamp ("SAME-DAY" / "PAUSED") */
+  .rubber-stamp {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border: 2px solid var(--stamp);
+    border-radius: 2px;
+    color: var(--stamp);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    transform: rotate(-3.5deg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stamp) 35%, transparent);
+  }
+
+  /* Perforated Cutoff Ticket Stub */
+  .ticket-stub {
+    position: relative;
+    background: var(--tag);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 0.25rem;
+    box-shadow: var(--shadow-tag);
+  }
+  .ticket-stub-perf {
+    border-top: 2px dashed var(--copper);
+  }
+
+  /* Enamel Shop Sign Plate */
+  .enamel-plate {
+    position: relative;
+    background: var(--surface);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 1rem;
+    box-shadow:
+      inset 0 0 0 4px var(--surface),
+      inset 0 0 0 6px var(--primary),
+      var(--shadow-tag);
+  }
+
+  /* Woven Satin Care Label Ribbon */
+  .satin-ribbon {
+    position: relative;
+    background: var(--surface);
+    color: var(--ink);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    box-shadow: var(--shadow-tag);
+  }
+  .satin-ribbon::before,
+  .satin-ribbon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-top: 1.5px dashed var(--line);
+    pointer-events: none;
+  }
+  .satin-ribbon::before {
+    top: 5px;
+  }
+  .satin-ribbon::after {
+    bottom: 5px;
+  }
+
+  /* Ruled Pressing-Room Ledger */
+  .ledger-row {
+    border-bottom: 1.5px solid var(--line);
+  }
+  .dotted-leader {
+    flex: 1 1 auto;
+    border-bottom: 2px dotted var(--line);
+    margin: 0 0.65rem;
+    transform: translateY(-0.32em);
+    min-width: 1.5rem;
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
-.enquiry__host { display: block; }
-.enquiry__status { margin-top: 1rem; color: var(--muted); }
-.enquiry[data-state="present"] > .enquiry__status { display: none; }
+
+/* ==========================================================================
+   Hosted Form & Map Hooks
+   ========================================================================== */
+
+.map iframe {
+  width: 100%;
+  min-height: 20rem;
+  border: 0;
+  filter: var(--map-filter);
+}
+.enquiry__host {
+  display: block;
+}
+.enquiry__status {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.enquiry[data-state='present'] > .enquiry__status {
+  display: none;
+}
+
+/* ==========================================================================
+   Reduced Motion & Print
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .claim-tag-sway:hover {
+    transform: none !important;
+  }
+  .steam-rise path {
+    animation: none !important;
+  }
 }
+
+/* Slow drift for the decorative steam curls above the hero headline. */
+@keyframes steam-rise {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-4px); opacity: 0.45; }
+}
+.steam-rise path {
+  animation: steam-rise 4.5s ease-in-out infinite;
+}
+.steam-rise path:nth-child(2) { animation-delay: 1.2s; }
+.steam-rise path:nth-child(3) { animation-delay: 2.4s; }
+
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  header,
+  footer,
+  nav,
+  .skip-link,
+  .enquiry,
+  button,
+  .no-print,
+  .awning-wrap,
+  .sunburst,
+  .shop-window,
+  svg[aria-hidden='true'] {
+    display: none !important;
+  }
+  html,
+  body,
+  .bg-paper-grain,
+  .bg-subway-tile,
+  .bg-bluing-band,
+  .claim-tag,
+  .ticket-stub,
+  .enamel-plate,
+  .satin-ribbon {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .edge-hang::after,
+  .edge-perforated::before,
+  .stitch-top::before {
+    display: none !important;
+  }
+  .edge-perforated {
+    mask: none !important;
+  }
+  .bg-shirting,
+  .bg-route-map,
+  .bg-twill {
+    background: #ffffff !important;
+  }
 }

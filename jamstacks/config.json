@@ -1,0 +1,23 @@
+{
+  "name": "Vintage Steam Laundry",
+  "description": "A 1920s steam-laundry design for dry cleaners and laundries: claim-tag price rails, a same-day cutoff stub, a care-label decoder and pickup zones on a route line.",
+  "tech": "next",
+  "type": "laundry",
+  "style": "vintage",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "afcdf724067fddc9b7cd56241cccc893a8d2d5da7de8b5ed46cbc4837d3ba8c7"
+  }
+}

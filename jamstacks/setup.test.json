@@ -1,0 +1,28 @@
+{
+  "domain": "caledonia-valet.example",
+  "values": {
+    "name": "Caledonia Valet & Laundry",
+    "timeZone": "Europe/London",
+    "description": "Traditional dry cleaning, hand-pressed shirts, and café-linen laundering in Edinburgh with transparent pricing and doorstep collection.",
+    "headline": "Crisp collars before dusk. Hand-finished in Edinburgh.",
+    "introduction": "Bring your garments before the morning bell for same-day pressing, or book our electric van for doorstep pickup and return across town.",
+    "email": "desk@caledonia-valet.example",
+    "phone": "+44 131 496 0218",
+    "address": {
+      "streetAddress": "48 Bruntsfield Place",
+      "addressLocality": "Edinburgh",
+      "addressRegion": "",
+      "postalCode": "EH10 4HG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "08:00–18:00",
+      "tuesday": "08:00–18:00",
+      "wednesday": "08:00–18:00",
+      "thursday": "08:00–18:00",
+      "friday": "08:00–17:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "templateId": "next-laundry-vintage",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "4a5c9e50a9d400cc466b62e549f3be19e14369e1d4906a0d2e1921bc55609a3b",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 239364
+    },
+    {
+      "mode": "dark",
+      "sha256": "24d417e2dac63e6f224bff0b6aa311a4d1528caea12962484153bf2821c08fcf",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 223463
+    }
+  ]
+}
